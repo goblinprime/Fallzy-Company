@@ -138,6 +138,52 @@ footer img.logo{height:52px!important;filter:drop-shadow(0 0 1px #ffffff55)}
 .bk .wv{position:absolute;left:0;right:0;bottom:0;width:100%;height:48%}.bk p{position:absolute;left:0;right:0;bottom:0;height:23%;margin:0;background:#fff;color:#1f9d4b;font:700 clamp(10px,1.7vw,15px)/1.25 Inter,sans-serif;display:flex;align-items:center;padding:0 6%}
 .bk .logo{position:absolute;top:3%;right:5%;height:clamp(24px,5vw,36px);z-index:3;filter:none}.bkt{position:absolute;top:26%;right:4%;background:#1f9d4b;border-radius:8px;padding:6px 14px;text-align:center;color:#fff;z-index:3;font:300 clamp(10px,1.9vw,17px)/1.15 Inter,sans-serif}.bkt span,.bkt b{display:block}.bkt b{color:#f2cc14;font-weight:800;font-size:1.55em}
 @media(max-width:860px){.pf{grid-template-columns:1fr;gap:34px}}
+
+/* Batch 2: leadership, impact priorities, partner pathways, project portfolio and profile */
+#leadership .lh{max-width:1180px}
+#leadership .lh>h2{text-align:center}
+#leadership .lh>.lead{max-width:620px}
+#leadership .ld{border-radius:20px;overflow:hidden;box-shadow:0 14px 38px rgba(3,31,15,.08)}
+#leadership .ld .pt{aspect-ratio:4/3.7;background:var(--line)}
+#leadership .ld img{object-position:center 24%}
+#leadership .ld .cp{padding:22px 18px 24px}
+#leadership .ld .cp b{font-size:24px}
+#leadership .ld .cp em{color:var(--acc)}
+.partner-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.partner-card{position:relative;display:flex;flex-direction:column;min-width:0;padding:25px 22px 22px;background:var(--bg2);border:1px solid var(--line);border-radius:18px;transition:transform .22s,border-color .22s,box-shadow .22s}
+.partner-card:hover{transform:translateY(-5px);border-color:var(--acc);box-shadow:0 18px 38px #062a1712}
+.partner-no{position:absolute;right:18px;top:16px;color:var(--mut);font-size:12px;letter-spacing:.12em;font-weight:700}
+.partner-mark{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:color-mix(in srgb,var(--acc) 12%,var(--bg2));color:var(--acc);font-size:27px;margin-bottom:24px}
+.partner-card h3{font-size:21px;margin-bottom:10px}
+.partner-card p{color:var(--mut);font-size:14px;line-height:1.7;flex:1;margin:0 0 20px}
+.partner-card .lm{font-size:13px}
+.partner-foot{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:22px;padding:22px 24px;border-radius:16px;background:var(--ink);color:#fff}
+.partner-foot b,.partner-foot span{display:block}
+.partner-foot b{font:700 21px Fraunces,Georgia,serif}
+.partner-foot span{font-size:14px;color:#cbd9cf;margin-top:3px}
+.impact-priorities{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;align-items:center;margin:42px 0 0;padding:30px;border:1px solid var(--line);border-radius:22px;background:var(--bg2)}
+.impact-heading h3{font-size:clamp(24px,3vw,32px);margin:8px 0}
+.impact-heading p{color:var(--mut);margin:0;max-width:28em}
+.impact-list{display:grid;gap:10px}
+.impact-list>div{display:flex;align-items:center;gap:15px;padding:13px 15px;border-radius:13px;background:var(--bg)}
+.impact-list>div>b{font:700 18px Fraunces,Georgia,serif;color:var(--acc);min-width:30px}
+.impact-list strong,.impact-list small{display:block}
+.impact-list strong{font-size:14px}
+.impact-list small{color:var(--mut);font-size:12px;margin-top:2px}
+#projects .tabs{gap:9px}
+#projects .tabs button{padding:10px 17px;font-weight:600;transition:.2s}
+#projects .tabs button:hover{border-color:var(--acc)}
+#projects .bz{border-radius:17px;overflow:hidden}
+#projects .bz .bi{background-size:cover;background-position:center;transition:transform .5s}
+#projects .bz:hover .bi{transform:scale(1.045)}
+#profile .pf{position:relative;overflow:hidden}
+#profile .pf>div:first-child{position:relative;z-index:1}
+#profile .pfl li{font-size:14px}
+#profile .act{display:flex;gap:10px;flex-wrap:wrap}
+#profile .meta span{background:#ffffff0a}
+@media(max-width:900px){.partner-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.impact-priorities{grid-template-columns:1fr}}
+@media(max-width:600px){.partner-grid{grid-template-columns:1fr}.partner-card{padding:22px}.partner-foot{align-items:flex-start;flex-direction:column;padding:20px}.partner-foot .btn{width:100%;justify-content:center}.impact-priorities{padding:21px;margin-top:30px}.impact-list>div{align-items:flex-start}#leadership .ld .pt{aspect-ratio:4/3.5}}
+
 </style>
 </head>
 <body>
@@ -213,6 +259,19 @@ footer img.logo{height:52px!important;filter:drop-shadow(0 0 1px #ffffff55)}
 
 <section class="sec alt" id="leadership"><div class="w rv lh"><h2>Our Leadership</h2><div class="fl" aria-hidden="true"><svg class="ic"><use href="#flame"/></svg></div><p class="lead" style="margin:14px auto 0;text-align:center">Experienced Leadership. Strong Direction.</p><div class="lg" id="team" style="text-align:left"></div></div></section>
 
+<section class="sec" id="partners"><div class="w rv">
+<span class="eyebrow">Partnerships &amp; Collaboration</span>
+<h2>Stronger Together. Building Lasting Value.</h2>
+<p class="lead">We welcome purposeful collaboration with organisations that share our commitment to responsible growth, dependable delivery and long-term value creation.</p>
+<div class="grid g4 partner-grid">
+<article class="partner-card"><span class="partner-no">01</span><div class="partner-mark">↗</div><h3>Strategic Alliances</h3><p>Collaborate on opportunities that strengthen our businesses and expand regional capabilities.</p><a href="#contact" class="lm">Discuss a partnership →</a></article>
+<article class="partner-card"><span class="partner-no">02</span><div class="partner-mark">◇</div><h3>Supply &amp; Delivery</h3><p>Connect reliable suppliers, service providers and delivery partners with our operating needs.</p><a href="#contact" class="lm">Become a supplier →</a></article>
+<article class="partner-card"><span class="partner-no">03</span><div class="partner-mark">⌂</div><h3>Investment &amp; Development</h3><p>Explore commercially sound ventures, property opportunities and sustainable growth projects.</p><a href="#contact" class="lm">Explore opportunities →</a></article>
+<article class="partner-card"><span class="partner-no">04</span><div class="partner-mark">✳</div><h3>Technical Expertise</h3><p>Work with us through specialist knowledge, professional services and project expertise.</p><a href="#contact" class="lm">Share your expertise →</a></article>
+</div>
+<div class="partner-foot"><div><b>Have a proposal in mind?</b><span>Tell us what you would like to build together.</span></div><a class="btn" href="#contact">Start a Conversation →</a></div>
+</div></section>
+
 <section class="sec" id="projects"><div class="w rv"><span class="eyebrow">Projects &amp; Capabilities</span><h2>Delivering Quality. Building Trust.</h2>
 <p class="lead">Capabilities spanning strategic sectors with technical expertise, operational excellence, and long-term investment.</p>
 <div class="tabs" role="tablist" id="tabs"></div><div class="grid g3" id="pj"></div></div></section>
@@ -220,7 +279,7 @@ footer img.logo{height:52px!important;filter:drop-shadow(0 0 1px #ffffff55)}
 <section class="sec" id="profile"><div class="w rv"><div class="pf"><div><span class="eyebrow" style="color:#f2cc14">Company Profile</span><h2 style="color:#fff">Corporate Profile, 2026 Edition</h2><p class="lead" style="color:#d5e6d9">Everything about Fallzy in one document: our businesses, projects, leadership and long-term outlook.</p><ul class="pfl"><li>About, vision, mission and values</li><li>Ruya Energies, Construction, Logistics &amp; Transport</li><li>Hospitality and strategic investments</li><li>Projects, capabilities and leadership</li></ul><div class="act"><button class="btn" data-open="profile"><svg class="ic"><use href="#dl"/></svg> Request the Profile</button><a class="btn g" href="https://fallzy.co.tz/wp-content/uploads/2026/09/Fallzy-Co-Ltd-Profile-2026.pdf" target="_blank" rel="noopener">Open PDF</a></div><div class="meta"><span>PDF</span><span>16 pages</span><span>2026 Edition</span></div></div>
 <div class="bkw" id="bkw"><div class="bk2"></div><div class="bk" id="bk"><svg class="wv" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120C110 125 210 90 300 30V200H0z" fill="#1f9d4b"/><path d="M0 150C110 155 210 125 300 70V200H0z" fill="#f2cc14"/></svg><img class="logo" alt="Fallzy Company Ltd"><div class="bkt"><span>CORPORATE</span><b>PROFILE</b><span>2026 EDITION</span></div><p>Building Sustainable Businesses for Africa’s Future</p></div></div></div></div></section>
 <section class="sec" id="sustainability"><div class="w rv"><div class="split"><div><span class="eyebrow">Sustainability &amp; Impact</span><h2>Building Today for a Better Tomorrow</h2><p class="lead">We are committed to responsible business practices that protect the environment, empower communities and support sustainable development across East Africa.</p><div class="sus" id="sus"></div></div><img class="sim" id="plimg" alt="Hands holding a young plant"></div>
-<div class="out"><span class="eb">Strategic Outlook</span><h3>Growing Together, Building the Future.</h3><p>We will continue to expand our businesses, strengthen partnerships and deliver innovative solutions that shape the region’s future.</p><div class="steps" id="steps"></div><div class="reach"><span>Tanzania</span><span>East Africa</span><span>Africa</span></div></div></div></section>
+<div class="impact-priorities"><div class="impact-heading"><span class="eyebrow">Our Impact Priorities</span><h3>Progress that matters.</h3><p>Our approach focuses on practical contributions through the sectors in which we operate.</p></div><div class="impact-list"><div><b>01</b><span><strong>Economic Opportunity</strong><small>Supporting enterprise, jobs and local value chains.</small></span></div><div><b>02</b><span><strong>Responsible Operations</strong><small>Promoting safety, efficiency and environmental responsibility.</small></span></div><div><b>03</b><span><strong>Community Development</strong><small>Building services and infrastructure that support communities.</small></span></div></div></div><div class="out"><span class="eb">Strategic Outlook</span><h3>Growing Together, Building the Future.</h3><p>We will continue to expand our businesses, strengthen partnerships and deliver innovative solutions that shape the region’s future.</p><div class="steps" id="steps"></div><div class="reach"><span>Tanzania</span><span>East Africa</span><span>Africa</span></div></div></div></section>
 <section class="sec alt" id="contact"><div class="w rv"><div class="split"><div>
 <span class="eyebrow">Contact Us</span><h2>Let’s Work Together</h2>
 <p class="lead">Tell us about your project, partnership or supply need and our team will respond promptly.</p><br>
