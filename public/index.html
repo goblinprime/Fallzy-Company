@@ -360,7 +360,6 @@ const dr=$('#drawer'),sc=$('#scrim'),bg=$('#bg');const od=v=>{dr.classList.toggl
 bg.setAttribute('aria-controls','drawer');bg.setAttribute('aria-expanded','false');
 bg.onclick=()=>od(true);$('#dx').onclick=sc.onclick=()=>od(false);
 dr.querySelectorAll('a').forEach(a=>a.onclick=()=>od(false));
-dr.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{od(false);mo(b.dataset.open)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contains('on'))od(false)});
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{if(dr.classList.contains('on'))od(false)}));
 document.querySelectorAll('[data-inquiry]').forEach(a=>a.addEventListener('click',()=>{const field=$('#ct');if(field)field.value=a.dataset.inquiry}));
@@ -398,7 +397,7 @@ $('#ct').onchange=()=>$('#ct').setCustomValidity('');
 $('#cf').onsubmit=e=>{e.preventDefault();const n=$('#cn').value.trim(),m=$('#ce').value.trim(),p=$('#cp').value.trim(),g=$('#cm').value.trim(),t=$('#ct').value;
 const ok=[set('cne',n.length<2?'Please enter your name.':''),set('cee',em(m)?'':'Enter a valid email address.'),set('cpe',/^\+?[\d\s()-]{9,16}$/.test(p)?'':'Enter a valid phone number, e.g. +255 688 033 330.'),set('cme',g.length<10?'Please write at least 10 characters.':'')].every(Boolean)&&!!t;
 if(!t)$('#ct').setCustomValidity('Please select an inquiry type.');else $('#ct').setCustomValidity('');
-if(ok){const message=['FALLZY COMPANY — WEBSITE INQUIRY','Name: '+n,'Email: '+m,'Phone: '+p,'Inquiry type: '+t,'Message: '+g].join('\n');const url='https://wa.me/255688033330?text='+encodeURIComponent(message);const opened=window.open(url,'_blank','noopener,noreferrer');if(opened){$('#cok').textContent='WhatsApp opened with your inquiry prepared. Review the details and press Send there.'}else{$('#cok').innerHTML='<a class="btn" target="_blank" rel="noopener" href="'+url+'">Open WhatsApp to Send Inquiry</a>'}}else $('#cok').textContent='Please complete all required fields.'};
+if(ok){const message=['FALLZY COMPANY — WEBSITE INQUIRY','Name: '+n,'Email: '+m,'Phone: '+p,'Inquiry type: '+t,'Message: '+g].join('\n');const url='https://wa.me/255688033330?text='+encodeURIComponent(message);const opened=window.open(url,'_blank');if(opened){opened.opener=null;$('#cok').textContent='WhatsApp opened with your inquiry prepared. Review the details and press Send there.'}else{$('#cok').innerHTML='<a class="btn" target="_blank" rel="noopener" href="'+url+'">Open WhatsApp to Send Inquiry</a>'}}else $('#cok').textContent='Please complete all required fields.'};
 $('#nf').onsubmit=e=>{e.preventDefault();const m=$('#ne').value.trim();const a=set('nee',em(m)?'':'Enter a valid email address.'),b=set('nte',$('#nt').checked?'':'Please accept the terms to subscribe.');
 if(a&&b){$('#nok').innerHTML=`<div class="ok" style="color:#fff">${I('chk')} You’re subscribed. Look out for our next Energy, Infrastructure &amp; Market Insights dispatch.</div>`;e.target.reset()}else $('#nok').innerHTML=''};
 $('#pf').onsubmit=e=>{e.preventDefault();const a=set('pne',$('#pn').value.trim().length<2?'Please enter your name.':''),b=set('pee',em($('#pe').value.trim())?'':'Enter a valid email address.');
