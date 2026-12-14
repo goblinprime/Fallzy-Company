@@ -316,7 +316,24 @@ if(a&&b){$('#pok').innerHTML=`<div class="ok">${I('chk')} Request received. The 
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 </script>
-<div class="fab"><a class="wa" href="https://wa.me/255688033330" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg class="ic" style="width:26px;height:26px"><use href="#ph"/></svg></a><button class="up" id="up" aria-label="Back to top"><svg class="ic" style="transform:rotate(-90deg)"><use href="#ar"/></svg></button></div><style id="fallzy-no-zoom-style">html,body{touch-action:pan-x pan-y}</style>
+<div class="fab"><a class="wa" href="https://wa.me/255688033330" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg class="ic" style="width:26px;height:26px"><use href="#ph"/></svg></a><button class="up" id="up" aria-label="Back to top"><svg class="ic" style="transform:rotate(-90deg)"><use href="#ar"/></svg></button></div><style id="fallzy-no-zoom-style">html,body{touch-action:pan-x pan-y}
+/* Fallzy mobile horizontal overflow fix */
+*,*::before,*::after{box-sizing:border-box}
+html,body{width:100%;max-width:100%;overflow-x:hidden;overscroll-behavior-x:none}
+body{touch-action:pan-y}
+img,svg,video,canvas,iframe{max-width:100%}
+@media(max-width:768px){
+  html,body{width:100%;max-width:100%;overflow-x:hidden!important;touch-action:pan-y}
+  body{position:relative}
+  main,header,footer,section,.sec,.w{max-width:100%;min-width:0}
+  .w{width:100%;padding-left:16px;padding-right:16px}
+  .grid,.split,.pg,.pc,.c,.card,.box{min-width:0;max-width:100%}
+  .pc{grid-template-columns:minmax(0,1fr) minmax(0,36%)}
+  .pc .tx{min-width:0;overflow-wrap:anywhere}
+  h1,h2,h3,p,a,button,span{overflow-wrap:anywhere}
+  input,textarea,select{min-width:0;max-width:100%}
+}
+</style>
 <script id="fallzy-no-zoom-protection">
 // Fallzy no-zoom protection: prevent Safari/iOS pinch gestures.
 (function(){
