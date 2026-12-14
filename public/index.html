@@ -383,6 +383,62 @@ img,svg,video,canvas,iframe{max-width:100%}
 .biz-detail-actions b{display:block;font:600 20px Fraunces,Georgia,serif;margin-top:6px}
 .biz-detail-actions .act{margin:0}
 @media(max-width:640px){.biz-cover{height:190px}.biz-card .bb{padding:20px}.biz-intro-grid,.biz-detail-band{grid-template-columns:1fr}.biz-detail-hero{min-height:300px;padding:20px}.biz-detail-top{font-size:9px}.biz-detail-bottom{font-size:8px;gap:7px}.biz-detail-body{padding:22px!important}.biz-section-head{align-items:start;flex-direction:column}.biz-focus-grid{grid-template-columns:1fr 1fr}.biz-focus{min-height:94px;padding:13px}.biz-detail-actions{align-items:flex-start}.biz-detail-actions .act{width:100%}.biz-detail-actions .btn{justify-content:center}}
+
+/* Batch 1 polish: hero, navigation, business portfolio, business detail and about */
+header.nav{box-shadow:0 8px 28px rgba(5,35,18,.045);transition:background .25s,border-color .25s}
+.nav .w{min-height:76px}
+.brand img.logo{max-width:148px;object-fit:contain}
+.links>a.l,.dd>button{transition:background .2s,color .2s,transform .2s}
+.links>a.l:hover,.dd>button:hover{color:var(--acc);transform:translateY(-1px)}
+.dd .m{top:calc(100% + 10px);min-width:230px;padding:9px;border-radius:14px}
+.dd .m a{padding:11px 13px;font-size:14px}
+.hero{min-height:clamp(600px,76vh,780px);isolation:isolate}
+.hero .sl{min-height:inherit}
+.hero .kb{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.015);transition:transform 8s ease}
+.hero .sl.on .kb{transform:scale(1.07)}
+.hero .ov{position:absolute;inset:0;background:linear-gradient(90deg,rgba(2,20,11,.91) 0%,rgba(2,20,11,.69) 48%,rgba(2,20,11,.2) 100%),linear-gradient(0deg,rgba(2,20,11,.4),transparent 55%);z-index:1}
+.hero .sl .w{z-index:2;max-width:1180px;padding-top:74px;padding-bottom:112px}
+.hero .sub{font-size:12px;letter-spacing:.22em;margin-bottom:18px}
+.hero h1{max-width:12em;font-size:clamp(40px,6.2vw,76px);letter-spacing:-.035em;text-wrap:balance}
+.hero .sl .btn{margin-top:12px;min-height:48px;padding-inline:24px}
+.hero .card{max-width:560px;margin-top:30px;border:1px solid #ffffff30;border-left:3px solid var(--yl);box-shadow:0 18px 50px #0003}
+.ctl .pgb{height:3px;background:#ffffff35;position:absolute;left:0;right:0;top:-26px}
+.ctl .pgb i{display:block;height:100%;width:0;background:var(--yl)}
+#about .split{gap:clamp(28px,5vw,64px)}
+#about .mv{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+#about .mv>div{padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--bg);min-width:0}
+#about .mv b{display:block;color:var(--acc);font:700 19px Fraunces,Georgia,serif;margin-bottom:7px}
+#about .mv p{margin:0;color:var(--mut);font-size:14px;line-height:1.7}
+#about .abi{width:100%;height:100%;min-height:180px;object-fit:cover;border-radius:16px;grid-row:span 2}
+#businesses .biz-card{border-radius:18px;box-shadow:0 12px 34px rgba(4,30,15,.06)}
+#businesses .biz-cover{min-height:240px}
+#businesses .biz-cover:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.38));pointer-events:none}
+#businesses .biz-number,#businesses .biz-icon{z-index:2}
+#businesses .bb{padding:28px}
+#businesses .bb h3{font-size:25px;letter-spacing:-.02em}
+#businesses .bb p{line-height:1.7}
+.biz-detail-hero{background-size:cover;background-position:center;min-height:340px}
+.biz-focus{transition:transform .2s,border-color .2s}
+.biz-focus:hover{transform:translateY(-3px);border-color:var(--acc)}
+@media(max-width:700px){
+ .nav .w{height:66px;min-height:66px;gap:10px;padding-inline:14px}
+ .brand img.logo{max-width:126px}
+ .links{gap:6px}
+ .links .ib{width:38px;height:38px}
+ .hero{min-height:690px;min-height: min(760px,88svh)}
+ .hero .sl .w{padding-top:54px;padding-bottom:118px}
+ .hero h1{font-size:clamp(38px,10vw,54px);max-width:11em}
+ .hero .sub{font-size:10px;letter-spacing:.16em}
+ .hero .card{margin-top:24px;padding:16px}
+ #about .mv{grid-template-columns:1fr}
+ #about .abi{grid-row:auto;min-height:220px}
+ #businesses .biz-cover{min-height:210px}
+ #businesses .bb{padding:22px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero .kb{transition:none;transform:none!important}
+}
+
 </style>
 <script id="fallzy-no-zoom-protection">
 // Fallzy no-zoom protection: prevent Safari/iOS pinch gestures.
