@@ -22,7 +22,7 @@ const mt=$('.mt');mt.innerHTML+=mt.innerHTML;
 const i2=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');i2.unobserve(x.target);setTimeout(()=>{x.target.classList.remove('rv','in');x.target.style.transitionDelay=''},1200)}}),{threshold:.08});
 document.querySelectorAll('.grid>*,.pg>*,.lg>*,.sus>*,.steps>*,.mv>*').forEach((e,i)=>{e.classList.add('rv');e.style.transitionDelay=(i%4)*90+'ms';i2.observe(e)});
 document.getElementById('msgimg').src=TM.fuad;
-const sp=$('#spb'),up=$('#up');addEventListener('scroll',()=>{const h=document.documentElement;sp.style.width=(scrollY/(h.scrollHeight-innerHeight)*100)+'%';up.classList.toggle('on',scrollY>700)},{passive:true});up.onclick=()=>scrollTo({top:0,behavior:'smooth'});['gesturestart','gesturechange','gestureend'].forEach(g=>document.addEventListener(g,e=>e.preventDefault()));addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
+const sp=$('#spb'),up=$('#up');addEventListener('scroll',()=>{const h=document.documentElement;sp.style.width=(scrollY/(h.scrollHeight-innerHeight)*100)+'%';up.classList.toggle('on',scrollY>250)},{passive:true});up.onclick=()=>scrollTo({top:0,behavior:'smooth'});['gesturestart','gesturechange','gestureend'].forEach(g=>document.addEventListener(g,e=>e.preventDefault()));addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
 const nl=[...document.querySelectorAll('.links>a.l')],so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)nl.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});['about','why','projects','contact'].forEach(i=>so.observe($('#'+i)));
 let tx=0;H.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});H.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(cur+(d<0?1:-1))});
 addEventListener('keydown',e=>{if(!document.querySelector('.modal.on')&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)}});
@@ -100,6 +100,93 @@ const kp=[...document.querySelectorAll('.kpi strong')].find(x=>x.textContent==='
     'Subscribe':'Jiunge','Request Profile':'Omba Wasifu','Open the profile PDF':'Fungua PDF ya wasifu',
     'No results. Try another term.':'Hakuna matokeo. Jaribu neno jingine.',
     'Copyright © 2026 - Fallzy Co. Ltd, All Rights Reserved.':'Hakimiliki © 2026 - Fallzy Co. Ltd, Haki zote zimehifadhiwa.'
+    ,'Skip to content':'Ruka kwenda kwenye maudhui'
+    ,'Hospitality':'Huduma za Ukarimu','Strategic Investments':'Uwekezaji wa Kimkakati'
+    ,'“Building businesses today for a better tomorrow.”':'“Tunajenga biashara leo kwa ajili ya kesho bora.”'
+    ,'Mission':'Dhamira','Vision':'Dira','Core Business Area':'Eneo Kuu la Biashara'
+    ,'Primary Market':'Soko Kuu','Growth Focus':'Mwelekeo wa Ukuaji','Investment Approach':'Mtazamo wa Uwekezaji'
+    ,'Building Businesses. Creating Lasting Value.':'Kujenga Biashara. Kuleta Thamani ya Kudumu.'
+    ,'A message from our CEO':'Ujumbe kutoka kwa Mkurugenzi Mtendaji'
+    ,'Building Businesses That Create Lasting Impact':'Kujenga Biashara Zinazoleta Matokeo ya Kudumu'
+    ,'Core Values':'Misingi ya Maadili','Our Leadership':'Uongozi Wetu'
+    ,'Experienced Leadership. Strong Direction.':'Uongozi Wenye Uzoefu. Mwelekeo Imara.'
+    ,'Partnerships & Collaboration':'Ushirikiano na Uhusiano'
+    ,'Stronger Together. Building Lasting Value.':'Tuna Nguvu Zaidi Pamoja. Tunajenga Thamani ya Kudumu.'
+    ,'Strategic Alliances':'Miungano ya Kimkakati'
+    ,'Collaborate on opportunities that strengthen our businesses and expand regional capabilities.':'Shirikiana nasi katika fursa zinazoimarisha biashara zetu na kupanua uwezo wetu kikanda.'
+    ,'Discuss a partnership →':'Jadili ushirikiano →'
+    ,'Supply & Delivery':'Ugavi na Uwasilishaji'
+    ,'Connect reliable suppliers, service providers and delivery partners with our operating needs.':'Unganisha wasambazaji, watoa huduma na washirika wa usafirishaji wanaoaminika na mahitaji yetu ya uendeshaji.'
+    ,'Become a supplier →':'Kuwa msambazaji →'
+    ,'Investment & Development':'Uwekezaji na Maendeleo'
+    ,'Explore commercially sound ventures, property opportunities and sustainable growth projects.':'Chunguza miradi yenye tija kibiashara, fursa za majengo na miradi ya ukuaji endelevu.'
+    ,'Explore opportunities →':'Chunguza fursa →'
+    ,'Technical Expertise':'Utaalamu wa Kiufundi'
+    ,'Work with us through specialist knowledge, professional services and project expertise.':'Shirikiana nasi kupitia maarifa maalumu, huduma za kitaalamu na utaalamu wa miradi.'
+    ,'Share your expertise →':'Shiriki utaalamu wako →'
+    ,'Have a proposal in mind?':'Una pendekezo akilini?'
+    ,'Tell us what you would like to build together.':'Tuambie ungependa tujenge nini pamoja.'
+    ,'Explore Opportunities →':'Chunguza Fursa →'
+    ,'Explore Opportunities with Fallzy':'Chunguza Fursa na Fallzy'
+    ,'Energy Ventures':'Miradi ya Nishati'
+    ,'Proposals across energy supply, distribution, infrastructure and related services.':'Mapendekezo katika ugavi wa nishati, usambazaji, miundombinu na huduma zinazohusiana.'
+    ,'Construction & Assets':'Ujenzi na Rasilimali'
+    ,'Strategic Investments':'Uwekezaji wa Kimkakati'
+    ,'Have an investment proposal?':'Una pendekezo la uwekezaji?'
+    ,'Share the opportunity, proposed structure and supporting information with our team.':'Shiriki fursa hiyo, muundo unaopendekezwa na taarifa saidizi na timu yetu.'
+    ,'Submit a Proposal →':'Wasilisha Pendekezo →'
+    ,'Careers at Fallzy':'Ajira katika Fallzy'
+    ,'Build Your Career. Help Build What’s Next.':'Jenga Kazi Yako. Saidia Kujenga Mustakabali.'
+    ,'Operations & Project Delivery':'Uendeshaji na Utekelezaji wa Miradi'
+    ,'Professionals with experience coordinating teams, suppliers, projects and service delivery.':'Wataalamu wenye uzoefu wa kuratibu timu, wasambazaji, miradi na utoaji wa huduma.'
+    ,'Technical & Industry Expertise':'Utaalamu wa Kiufundi na Kisekta'
+    ,'Skilled people across energy, construction, engineering, logistics and related disciplines.':'Wataalamu katika nishati, ujenzi, uhandisi, ugavi na taaluma zinazohusiana.'
+    ,'Corporate & Business Support':'Usimamizi wa Kampuni na Usaidizi wa Biashara'
+    ,'Talent in finance, administration, procurement, compliance, commercial and business development.':'Wataalamu wa fedha, utawala, manunuzi, uzingatiaji wa sheria, biashara na maendeleo ya biashara.'
+    ,'Interested in working with us?':'Ungependa kufanya kazi nasi?'
+    ,'Send Your CV →':'Tuma Wasifu Wako →'
+    ,'Delivering Quality. Building Trust.':'Kutoa Ubora. Kujenga Uaminifu.'
+    ,'Company Profile':'Wasifu wa Kampuni'
+    ,'Corporate Profile, 2026 Edition':'Wasifu wa Kampuni, Toleo la 2026'
+    ,'Everything about Fallzy in one document: our businesses, projects, leadership and long-term outlook.':'Taarifa zote kuhusu Fallzy katika hati moja: biashara zetu, miradi, uongozi na dira ya muda mrefu.'
+    ,'About, vision, mission and values':'Kuhusu sisi, dira, dhamira na maadili'
+    ,'Ruya Energies, Construction, Logistics & Transport':'Ruya Energies, Ujenzi, Usafirishaji na Ugavi'
+    ,'Hospitality and strategic investments':'Huduma za ukarimu na uwekezaji wa kimkakati'
+    ,'Projects, capabilities and leadership':'Miradi, uwezo na uongozi'
+    ,'Request the Profile':'Omba Wasifu'
+    ,'Open PDF':'Fungua PDF'
+    ,'16 pages':'Kurasa 16','2026 Edition':'Toleo la 2026'
+    ,'Building Sustainable Businesses for Africa’s Future':'Kujenga Biashara Endelevu kwa Mustakabali wa Afrika'
+    ,'Sustainability & Impact':'Uendelevu na Matokeo'
+    ,'Building Today for a Better Tomorrow':'Kujenga Leo kwa Ajili ya Kesho Bora'
+    ,'Our Impact Priorities':'Vipaumbele vya Matokeo Yetu'
+    ,'Progress that matters.':'Maendeleo Yenye Maana.'
+    ,'Our approach focuses on practical contributions through the sectors in which we operate.':'Mtazamo wetu unalenga mchango wa vitendo kupitia sekta tunazofanyia kazi.'
+    ,'Economic Opportunity':'Fursa za Kiuchumi'
+    ,'Supporting enterprise, jobs and local value chains.':'Kusaidia biashara, ajira na minyororo ya thamani ya ndani.'
+    ,'Promoting safety, efficiency and environmental responsibility.':'Kukuza usalama, ufanisi na uwajibikaji wa kimazingira.'
+    ,'Building services and infrastructure that support communities.':'Kujenga huduma na miundombinu inayosaidia jamii.'
+    ,'Strategic Outlook':'Dira ya Kimkakati'
+    ,'Growing Together, Building the Future.':'Kukua Pamoja, Kujenga Mustakabali.'
+    ,'Let’s Work Together':'Tufanye Kazi Pamoja'
+    ,'Tell us about your project, partnership or supply need and our team will respond promptly.':'Tuambie kuhusu mradi, ushirikiano au hitaji lako la ugavi; timu yetu itakujibu haraka.'
+    ,'Address':'Anuani','Full Name':'Jina Kamili','Email Address':'Anuani ya Barua Pepe'
+    ,'Phone Number':'Namba ya Simu','Inquiry Type':'Aina ya Ombi'
+    ,'Select the purpose of your inquiry':'Chagua madhumuni ya ombi lako'
+    ,'General Inquiry':'Ombi la Jumla','Business Inquiry':'Ombi la Biashara'
+    ,'Partnership Proposal':'Pendekezo la Ushirikiano','Supplier Registration':'Usajili wa Msambazaji'
+    ,'Investment proposal':'Pendekezo la Uwekezaji','Project / Service Request':'Ombi la Mradi / Huduma'
+    ,'Career Inquiry':'Ombi la Ajira','How can we help?':'Tunawezaje kukusaidia?'
+    ,'Continue to WhatsApp':'Endelea kwenda WhatsApp'
+    ,'Your inquiry will be prepared in WhatsApp. Review it there and tap Send to contact our team.':'Ombi lako litaandaliwa kwenye WhatsApp. Likague kisha bonyeza Tuma ili kuwasiliana na timu yetu.'
+    ,'Quick Links':'Viungo vya Haraka','Project':'Mradi','Sustainability':'Uendelevu'
+    ,'Our Business':'Biashara Zetu','Contact Info':'Taarifa za Mawasiliano'
+    ,'Energy, Infrastructure & Market Insights':'Taarifa za Nishati, Miundombinu na Masoko'
+    ,'I accept the terms and agree to receive the Fallzy insights dispatch. I can unsubscribe at any time.':'Ninakubali masharti na kupokea taarifa za Fallzy. Ninaweza kujiondoa wakati wowote.'
+    ,'Enter your details and we’ll send the Fallzy Company Profile to your inbox.':'Weka taarifa zako nasi tutakutumia Wasifu wa Fallzy kwenye barua pepe yako.'
+    ,'Prefer it now?':'Ungependa kuipata sasa?'
+    ,'Open the profile PDF':'Fungua PDF ya wasifu'
+
   };
   const swToEn=Object.fromEntries(Object.entries(enToSw).map(([a,b])=>[b,a]));
   let language='en';
@@ -128,8 +215,8 @@ const kp=[...document.querySelectorAll('.kpi strong')].find(x=>x.textContent==='
         if(!value)return;
         const original=el.getAttribute('data-'+attr+'-en')||value;
         if(!el.hasAttribute('data-'+attr+'-en'))el.setAttribute('data-'+attr+'-en',original);
-        const mapped=dict[original];
-        if(mapped)el.setAttribute(attr,mapped);
+        const mapped=language==='sw'?(enToSw[original]||original):original;
+        el.setAttribute(attr,mapped);
       });
     });
     if(langButton){langButton.textContent=language==='en'?'SW':'EN';langButton.setAttribute('aria-label',language==='en'?'Switch to Swahili':'Switch to English');langButton.title=language==='en'?'Switch to Swahili':'Switch to English';}
