@@ -316,5 +316,14 @@ if(a&&b){$('#pok').innerHTML=`<div class="ok">${I('chk')} Request received. The 
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 </script>
-<div class="fab"><a class="wa" href="https://wa.me/255688033330" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg class="ic" style="width:26px;height:26px"><use href="#ph"/></svg></a><button class="up" id="up" aria-label="Back to top"><svg class="ic" style="transform:rotate(-90deg)"><use href="#ar"/></svg></button></div></body>
+<div class="fab"><a class="wa" href="https://wa.me/255688033330" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg class="ic" style="width:26px;height:26px"><use href="#ph"/></svg></a><button class="up" id="up" aria-label="Back to top"><svg class="ic" style="transform:rotate(-90deg)"><use href="#ar"/></svg></button></div><style id="fallzy-no-zoom-style">html,body{touch-action:pan-x pan-y}</style>
+<script id="fallzy-no-zoom-protection">
+// Fallzy no-zoom protection: prevent Safari/iOS pinch gestures.
+(function(){
+  ['gesturestart','gesturechange','gestureend'].forEach(function(type){
+    document.addEventListener(type,function(event){event.preventDefault();},{passive:false});
+  });
+})();
+</script>
+</body>
 </html>
