@@ -108,6 +108,10 @@ footer img.logo{height:52px!important;filter:drop-shadow(0 0 1px #ffffff55)}
 .pgb{position:absolute;left:0;right:0;bottom:0;height:3px;background:#ffffff22}.pgb i{display:block;height:100%;width:0;background:#f2cc14}@keyframes pgb{to{width:100%}}
 #spb{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));z-index:100}
 .links a.cur{color:var(--acc)}.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;z-index:60}.fab a,.fab button{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:0;box-shadow:0 10px 26px #0005;transition:.25s}.fab a:hover,.fab button:hover{transform:translateY(-3px)}.wa{background:#25d366;color:#fff}.up{background:var(--bg2);color:var(--fg);border:1px solid var(--line)!important;opacity:0;pointer-events:none}.up.on{opacity:1;pointer-events:auto}
+/* Keep the back-to-top control at the bottom-left, separate from WhatsApp */
+.fab .up{position:fixed;left:16px;right:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:61}
+@media(max-width:520px){.fab .up{left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}}
+
 .skip{position:absolute;left:-999px;top:8px;background:var(--acc);color:#111;padding:10px 14px;border-radius:8px;z-index:200}.skip:focus{left:8px}
 .msg{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:center;margin-top:44px;background:linear-gradient(135deg,var(--ink),#14663a);color:#fff;border-radius:26px;padding:34px}.msg img{width:100%;aspect-ratio:1/1.05;object-fit:cover;object-position:center 20%;border-radius:18px}.msg h3{font-size:clamp(24px,3.4vw,36px)}.msg p{opacity:.9;font-style:italic;margin:0 0 12px}.msg .vs{font-style:normal;font-weight:600;color:#f2cc14;opacity:1}.sig b{display:block;font:700 22px Fraunces,serif}.sig span{color:#f2cc14;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
 @media(max-width:760px){.msg{grid-template-columns:1fr;padding:22px}}
