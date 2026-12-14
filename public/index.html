@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>Fallzy Co. Ltd — Building Sustainable Businesses for Africa’s Future</title>
-<meta name="description" content="Fallzy Co. Ltd is a diversified Tanzanian group across energy, construction, logistics and investment: Ruya Energies, Ruya Construction and Ruya Investment."><meta property="og:title" content="Fallzy Co. Ltd — Building Sustainable Businesses for Africa’s Future"><meta property="og:type" content="website"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Fallzy Company Limited","url":"https://fallzy.co.tz","email":"info@fallzy.co.tz","telephone":"+255688033330","address":{"@type":"PostalAddress","streetAddress":"Mwaya St, Masaki","addressLocality":"Dar es Salaam","addressCountry":"TZ"}}
+<meta name="description" content="Fallzy Company Limited is a Tanzanian business group building, operating and investing across energy, construction, logistics and strategic ventures."><meta name="robots" content="index,follow"><meta name="theme-color" content="#062a17"><link rel="canonical" href="https://fallzy.co.tz/"><meta property="og:site_name" content="Fallzy Company Limited"><meta property="og:title" content="Fallzy Co. Ltd — Building Sustainable Businesses for Africa’s Future"><meta property="og:description" content="Building, operating and investing in sustainable businesses across Tanzania and East Africa."><meta property="og:url" content="https://fallzy.co.tz/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Fallzy Company Limited","url":"https://fallzy.co.tz","email":"info@fallzy.co.tz","telephone":"+255688033330","address":{"@type":"PostalAddress","streetAddress":"Mwaya St, Masaki","addressLocality":"Dar es Salaam","addressCountry":"TZ"}}
+</script>
+<script>
 
 $('#abimg').src=IM2.flr;$('#plimg').src=IM2.pl;
 $('#sus').innerHTML=[['Cleaner Energy &amp; Efficiency','leaf'],['Responsible Operations','shd'],['Community Development','usr'],['Environmental Stewardship','glb'],['Good Governance &amp; Ethics','hand']].map(x=>`<div>${I(x[1])}${x[0]}</div>`).join('');
@@ -19,7 +21,7 @@ const i2=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.targ
 document.querySelectorAll('.grid>*,.pg>*,.lg>*,.sus>*,.steps>*,.mv>*').forEach((e,i)=>{e.classList.add('rv');e.style.transitionDelay=(i%4)*90+'ms';i2.observe(e)});
 document.getElementById('msgimg').src=TM.fuad;
 const sp=$('#spb'),up=$('#up');addEventListener('scroll',()=>{const h=document.documentElement;sp.style.width=(scrollY/(h.scrollHeight-innerHeight)*100)+'%';up.classList.toggle('on',scrollY>700)},{passive:true});up.onclick=()=>scrollTo({top:0,behavior:'smooth'});['gesturestart','gesturechange','gestureend'].forEach(g=>document.addEventListener(g,e=>e.preventDefault()));addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
-const nl=[...document.querySelectorAll('.links>a.l')],so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)nl.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});['about','why','projects','contact'].forEach(i=>so.observe($('#'+i)));
+const nl=[...document.querySelectorAll('.links>a.l')],so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)nl.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});['about','why','projects','opportunities','contact'].forEach(i=>{const el=$('#'+i);if(el)so.observe(el)});
 let tx=0;H.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});H.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(cur+(d<0?1:-1))});
 addEventListener('keydown',e=>{if(!document.querySelector('.modal.on')&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)}});
 const kp=[...document.querySelectorAll('.kpi strong')].find(x=>x.textContent==='5+'),ko=new IntersectionObserver(es=>{if(es[0].isIntersecting){let n=0;const t=setInterval(()=>{kp.textContent=(++n)+'+';if(n>=5)clearInterval(t)},160);ko.disconnect()}});if(kp){kp.textContent='0+';ko.observe(kp)}
@@ -179,14 +181,14 @@ footer img.logo{height:52px!important;filter:drop-shadow(0 0 1px #ffffff55)}
 <nav class="links" aria-label="Main">
 <a class="l" href="#about">About Us</a><a class="l" href="#why">Why Choose Us</a>
 <div class="dd l"><button aria-haspopup="true">Our Businesses ▾</button><div class="m"><a href="#businesses">Ruya Energies</a><a href="#businesses">Ruya Construction</a><a href="#businesses">Ruya Investment</a></div></div>
-<a class="l" href="#projects">Projects</a><a class="l" href="#contact">Contact Us</a>
+<a class="l" href="#projects">Projects</a><a class="l" href="#opportunities">Careers &amp; Partnerships</a><a class="l" href="#contact">Contact Us</a>
 <button class="ib" data-open="search" aria-label="Search site"><svg class="ic"><use href="#srch"/></svg></button>
 <button class="ib" id="theme" aria-label="Toggle dark or light mode"><svg class="ic"><use id="tico" href="#moon"/></svg></button>
 <button class="ib burger" id="bg" aria-label="Open menu"><svg class="ic"><use href="#menu"/></svg></button>
 </nav></div></header>
 
 <aside class="drawer" id="drawer" aria-label="Menu"><button class="ib" style="align-self:flex-end" id="dx" aria-label="Close menu"><svg class="ic"><use href="#x"/></svg></button>
-<a href="#about">About Us</a><a href="#why">Why Choose Us</a><a href="#businesses">Ruya Energies</a><a href="#businesses">Ruya Construction</a><a href="#businesses">Ruya Investment</a><a href="#projects">Projects</a><a href="#contact">Contact Us</a><button class="btn" data-open="profile" style="margin-top:14px">Download Company Profile</button></aside>
+<a href="#about">About Us</a><a href="#why">Why Choose Us</a><a href="#businesses">Ruya Energies</a><a href="#businesses">Ruya Construction</a><a href="#businesses">Ruya Investment</a><a href="#projects">Projects</a><a href="#opportunities">Careers &amp; Partnerships</a><a href="#contact">Contact Us</a><button class="btn" data-open="profile" style="margin-top:14px">Download Company Profile</button></aside>
 <div class="scrim" id="scrim"></div>
 
 <main>
@@ -221,13 +223,15 @@ footer img.logo{height:52px!important;filter:drop-shadow(0 0 1px #ffffff55)}
 <div class="bkw" id="bkw"><div class="bk2"></div><div class="bk" id="bk"><svg class="wv" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120C110 125 210 90 300 30V200H0z" fill="#1f9d4b"/><path d="M0 150C110 155 210 125 300 70V200H0z" fill="#f2cc14"/></svg><img class="logo" alt="Fallzy Company Ltd"><div class="bkt"><span>CORPORATE</span><b>PROFILE</b><span>2026 EDITION</span></div><p>Building Sustainable Businesses for Africa’s Future</p></div></div></div></div></section>
 <section class="sec" id="sustainability"><div class="w rv"><div class="split"><div><span class="eyebrow">Sustainability &amp; Impact</span><h2>Building Today for a Better Tomorrow</h2><p class="lead">We are committed to responsible business practices that protect the environment, empower communities and support sustainable development across East Africa.</p><div class="sus" id="sus"></div></div><img class="sim" id="plimg" alt="Hands holding a young plant"></div>
 <div class="out"><span class="eb">Strategic Outlook</span><h3>Growing Together, Building the Future.</h3><p>We will continue to expand our businesses, strengthen partnerships and deliver innovative solutions that shape the region’s future.</p><div class="steps" id="steps"></div><div class="reach"><span>Tanzania</span><span>East Africa</span><span>Africa</span></div></div></div></section>
+<section class="sec alt" id="opportunities"><div class="w rv"><span class="eyebrow">Work With Fallzy</span><h2>Build What Comes Next With Us.</h2><p class="lead">We welcome thoughtful conversations with professionals, suppliers, businesses and organisations interested in contributing to sustainable growth.</p><div class="grid g3"><article class="c"><h3>Careers &amp; Talent</h3><p>Introduce your experience and the kind of opportunity you are looking for. We will review expressions of interest as opportunities arise.</p><a class="lm" href="mailto:info@fallzy.co.tz?subject=Career%20Expression%20of%20Interest">Send your profile →</a></article><article class="c"><h3>Partnerships</h3><p>Share a proposal for a strategic, commercial or delivery partnership with Fallzy Company Limited.</p><a class="lm" href="mailto:info@fallzy.co.tz?subject=Partnership%20Proposal">Discuss a partnership →</a></article><article class="c"><h3>Suppliers &amp; Business Enquiries</h3><p>Tell us about your organisation, capabilities and the services or solutions you can provide.</p><a class="lm" href="mailto:info@fallzy.co.tz?subject=Supplier%20and%20Business%20Enquiry">Contact our team →</a></article></div><p class="muted" style="color:var(--mut);font-size:13px;margin-top:18px">Please note: this section accepts enquiries by email. It does not represent a live vacancies portal or supplier registration system.</p></div></section>
+
 <section class="sec alt" id="contact"><div class="w rv"><div class="split"><div>
 <span class="eyebrow">Contact Us</span><h2>Let’s Work Together</h2>
 <p class="lead">Tell us about your project, partnership or supply need and our team will respond promptly.</p><br>
 <div class="ci"><svg class="ic"><use href="#ph"/></svg><div><b>Phone</b><br><a href="tel:+255688033330">+255 688 033 330</a><br><a href="tel:+255688008822">+255 688 008 822</a></div></div>
 <div class="ci"><svg class="ic"><use href="#ml"/></svg><div><b>Email</b><br><a href="mailto:info@fallzy.co.tz">info@fallzy.co.tz</a></div></div>
 <div class="ci"><svg class="ic"><use href="#pin"/></svg><div><b>Address</b><br>Mwaya St, Masaki, Dar es Salaam</div></div></div>
-<form class="c" id="cf" novalidate>
+<form class="c" id="cf" novalidate><p style="font-size:13px;color:var(--mut);margin-top:0">Submitting opens your email app with your enquiry prepared. Your message is sent only when you press Send in that app.</p>
 <label for="cn">Name</label><input id="cn" autocomplete="name"><span class="err" id="cne"></span>
 <label for="ce">Email</label><input id="ce" type="email" autocomplete="email"><span class="err" id="cee"></span>
 <label for="cp">Phone</label><input id="cp" type="tel" autocomplete="tel" placeholder="+255 …"><span class="err" id="cpe"></span>
@@ -238,8 +242,8 @@ footer img.logo{height:52px!important;filter:drop-shadow(0 0 1px #ffffff55)}
 
 <footer><div class="w"><div class="grid">
 <div><img class="logo" alt="Fallzy Company Ltd" width="110" height="50" style="height:50px"><h4 style="margin-top:18px">About Us</h4><p style="font-size:14px">A diversified Tanzanian company building, operating, and investing across energy, construction and strategic ventures.</p>
-<div class="soc"><a href="#top" aria-label="LinkedIn"><svg class="ic"><use href="#in"/></svg></a><a href="#top" aria-label="X"><svg class="ic"><use href="#tw"/></svg></a><a href="#top" aria-label="Instagram"><svg class="ic"><use href="#ig"/></svg></a><a href="#top" aria-label="Facebook"><svg class="ic"><use href="#fb"/></svg></a></div></div>
-<div><h4>Quick Links</h4><a href="#about">About</a><a href="#projects">Project</a><a href="#businesses">Ruya Energies</a><a href="#businesses">Ruya Construction</a><a href="#businesses">Ruya Investment</a><a href="#sustainability">Sustainability</a><a href="#projects">Project Capabilities</a><a href="#businesses">Our Business</a></div>
+<div class="soc"><a href="mailto:info@fallzy.co.tz" aria-label="Email Fallzy"><svg class="ic"><use href="#ml"/></svg></a></div></div>
+<div><h4>Quick Links</h4><a href="#about">About</a><a href="#projects">Projects</a><a href="#opportunities">Careers &amp; Partnerships</a><a href="#businesses">Ruya Energies</a><a href="#businesses">Ruya Construction</a><a href="#businesses">Ruya Investment</a><a href="#sustainability">Sustainability</a><a href="#projects">Project Capabilities</a><a href="#businesses">Our Business</a></div>
 <div><h4>Contact Info</h4><p style="font-size:14px"><b style="color:#fff">Let’s Work Together</b><br>+255 688 033 330<br>info@fallzy.co.tz<br>Mwaya St, Masaki, Dar es Salaam</p></div>
 <div><h4>Energy, Infrastructure &amp; Market Insights</h4><p style="font-size:14px;margin-top:0">A concise dispatch on fuel and CNG markets, infrastructure delivery and East African investment trends.</p>
 <form id="nf" novalidate><label for="ne" style="position:absolute;left:-9999px">Email address</label><input id="ne" type="email" placeholder="you@company.com"><span class="err" id="nee"></span>
@@ -308,11 +312,11 @@ $('#q').oninput=rs;rs();$('#res').onclick=e=>{if(e.target.closest('a'))$('#m-sea
 const em=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v),set=(i,m)=>{$('#'+i).textContent=m;return !m};
 $('#cf').onsubmit=e=>{e.preventDefault();const n=$('#cn').value.trim(),m=$('#ce').value.trim(),p=$('#cp').value.trim(),g=$('#cm').value.trim();
 const ok=[set('cne',n.length<2?'Please enter your name.':''),set('cee',em(m)?'':'Enter a valid email address.'),set('cpe',/^\+?[\d\s()-]{9,16}$/.test(p)?'':'Enter a valid phone number, e.g. +255 688 033 330.'),set('cme',g.length<10?'Please write at least 10 characters.':'')].every(Boolean);
-if(ok){$('#cok').innerHTML=`<div class="ok">${I('chk')} Thank you, ${n.split(' ')[0]}. Your inquiry has been received and our team will reply within one business day.</div>`;e.target.reset()}else $('#cok').innerHTML=''};
+if(ok){$('#cok').innerHTML=`Your email app is opening with your enquiry. Review it and press Send to contact Fallzy.`;window.location.href=`mailto:info@fallzy.co.tz?subject=${encodeURIComponent("Website enquiry from "+n)}&body=${encodeURIComponent("Name: "+n+"\nEmail: "+m+"\nPhone: "+p+"\n\nMessage:\n"+g)}`}else $('#cok').innerHTML=''};
 $('#nf').onsubmit=e=>{e.preventDefault();const m=$('#ne').value.trim();const a=set('nee',em(m)?'':'Enter a valid email address.'),b=set('nte',$('#nt').checked?'':'Please accept the terms to subscribe.');
-if(a&&b){$('#nok').innerHTML=`<div class="ok" style="color:#fff">${I('chk')} You’re subscribed. Look out for our next Energy, Infrastructure &amp; Market Insights dispatch.</div>`;e.target.reset()}else $('#nok').innerHTML=''};
+if(a&&b){$('#nok').textContent="Your email app is opening. Press Send to submit your subscription request.";window.location.href=`mailto:info@fallzy.co.tz?subject=${encodeURIComponent("Fallzy Insights subscription request")}&body=${encodeURIComponent("Please add this email address to the Fallzy insights mailing list: "+m+"\nI have reviewed and accepted the subscription terms.")}`}else $('#nok').textContent=''};
 $('#pf').onsubmit=e=>{e.preventDefault();const a=set('pne',$('#pn').value.trim().length<2?'Please enter your name.':''),b=set('pee',em($('#pe').value.trim())?'':'Enter a valid email address.');
-if(a&&b){$('#pok').innerHTML=`<div class="ok">${I('chk')} Request received. The Company Profile will be emailed to you shortly.</div>`;e.target.reset()}else $('#pok').innerHTML=''};
+if(a&&b){const n=$('#pn').value.trim(),m=$('#pe').value.trim();$('#pok').textContent="Your email app is opening. Press Send to request the company profile.";window.location.href=`mailto:info@fallzy.co.tz?subject=${encodeURIComponent("Fallzy Company Profile request")}&body=${encodeURIComponent("Name: "+n+"\nEmail: "+m+"\nPlease share the latest company profile.")}`}else $('#pok').textContent=''};
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 </script>
