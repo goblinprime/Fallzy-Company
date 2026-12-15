@@ -462,7 +462,43 @@ languageObserver.observe(document.body,{childList:true,subtree:true});
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 </script>
-<div class="fab"><a class="wa" href="https://wa.me/255688033330" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg class="ic" style="width:26px;height:26px"><use href="#ph"/></svg></a><button class="up" id="up" aria-label="Back to top"><svg class="ic" style="transform:rotate(-90deg)"><use href="#ar"/></svg></button></div><style id="fallzy-no-zoom-style">html,body{touch-action:pan-x pan-y}
+<div class="fab"><button class="ai-launch" id="fallzyAiToggle" type="button" aria-label="Open Fallzy AI" aria-controls="fallzyAiPanel" aria-expanded="false"><span class="ai-launch-mark" aria-hidden="true">✦</span><span class="ai-launch-label">FALLZY AI</span></button><button class="up" id="up" aria-label="Back to top"><svg class="ic" style="transform:rotate(-90deg)"><use href="#ar"/></svg></button></div>
+<section class="fallzy-ai-panel" id="fallzyAiPanel" role="dialog" aria-modal="false" aria-labelledby="fallzyAiTitle" aria-hidden="true">
+  <header class="fallzy-ai-head"><div class="fallzy-ai-brand"><span class="fallzy-ai-orb" aria-hidden="true">✦</span><div><strong id="fallzyAiTitle">FALLZY AI</strong><small>FALLZY Company Assistant</small></div></div><div class="fallzy-ai-actions"><button type="button" id="fallzyAiClear" aria-label="Clear conversation" title="Clear conversation">↺</button><button type="button" id="fallzyAiClose" aria-label="Close Fallzy AI" title="Close">×</button></div></header>
+  <div class="fallzy-ai-intro" id="fallzyAiIntro">Your intelligent guide to FALLZY Group, our businesses, services, leadership and opportunities.</div>
+  <div class="fallzy-ai-messages" id="fallzyAiMessages" aria-live="polite" aria-relevant="additions"></div>
+  <form class="fallzy-ai-form" id="fallzyAiForm"><textarea id="fallzyAiInput" rows="1" maxlength="1600" placeholder="Ask Fallzy AI anything…" aria-label="Message Fallzy AI" required></textarea><button type="submit" id="fallzyAiSend" aria-label="Send message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-5 16-3-6-8-2Zm8 2 8-10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form>
+  <div class="fallzy-ai-foot">AI responses may need verification. For official enquiries: info@fallzy.co.tz</div>
+</section>
+<style id="fallzy-ai-styles">
+.ai-launch{width:58px!important;height:58px!important;border-radius:50%!important;display:grid!important;place-items:center;gap:0!important;background:linear-gradient(145deg,#f6d84b,#d9a900)!important;color:#082416!important;border:1px solid #ffe88a!important;box-shadow:0 10px 30px #0007,0 0 0 4px #f2cc1422!important;position:relative;font-weight:900}
+.ai-launch-mark{font-size:27px;line-height:1}
+.ai-launch-label{position:absolute;right:68px;white-space:nowrap;background:#092719;color:#f5d84b;border:1px solid #b99b32;border-radius:999px;padding:7px 11px;font-size:10px;letter-spacing:.13em;box-shadow:0 5px 18px #0005}
+.ai-launch:hover{filter:brightness(1.08)}
+.fallzy-ai-panel{position:fixed;z-index:90;right:18px;bottom:calc(88px + env(safe-area-inset-bottom,0px));width:min(390px,calc(100vw - 28px));height:min(610px,calc(100dvh - 125px));min-height:390px;display:none;flex-direction:column;overflow:hidden;border:1px solid #c5a62e66;border-radius:22px;background:#071b12;color:#edf6ef;box-shadow:0 24px 80px #0009;font-family:Inter,Arial,sans-serif}
+.fallzy-ai-panel.on{display:flex;animation:fallzyAiIn .2s ease-out}
+@keyframes fallzyAiIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.fallzy-ai-head{display:flex;align-items:center;justify-content:space-between;padding:15px 16px;background:linear-gradient(110deg,#082d1b,#10452a);border-bottom:1px solid #d6b73a55}
+.fallzy-ai-brand{display:flex;align-items:center;gap:11px}.fallzy-ai-brand strong{display:block;font-size:14px;letter-spacing:.13em;color:#f4d44d}.fallzy-ai-brand small{display:block;margin-top:3px;color:#c3d6c9;font-size:11px}
+.fallzy-ai-orb{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#f2cc14;color:#092719;font-size:23px;box-shadow:0 0 22px #f2cc1440}
+.fallzy-ai-actions{display:flex;gap:7px}.fallzy-ai-actions button{width:34px;height:34px;border:1px solid #ffffff25;border-radius:10px;background:#ffffff0b;color:#f4d44d;font-size:21px;cursor:pointer}
+.fallzy-ai-intro{padding:12px 15px;color:#bdd0c2;font-size:12px;line-height:1.55;border-bottom:1px solid #ffffff12}
+.fallzy-ai-messages{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:11px;overscroll-behavior:contain}
+.fallzy-ai-message{max-width:90%;padding:11px 13px;border-radius:14px;font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.fallzy-ai-message.bot{align-self:flex-start;background:#102d1e;border:1px solid #31523c;color:#e8f1e9;border-top-left-radius:5px}
+.fallzy-ai-message.user{align-self:flex-end;background:#e8c936;color:#102619;border-top-right-radius:5px}
+.fallzy-ai-message.error{border-color:#9c4c42;color:#ffd9d4}
+.fallzy-ai-typing{color:#d8c45b;font-size:12px;padding:2px 4px}
+.fallzy-ai-form{display:flex;align-items:flex-end;gap:9px;padding:12px;border-top:1px solid #ffffff18;background:#06150e}
+.fallzy-ai-form textarea{flex:1;resize:none;max-height:100px;min-height:42px;padding:11px 12px;border:1px solid #355542;border-radius:12px;background:#0d2418;color:#f1f7f2;font:13px Inter,Arial,sans-serif;outline:none}
+.fallzy-ai-form textarea:focus{border-color:#d6b52c;box-shadow:0 0 0 2px #d6b52c22}
+.fallzy-ai-form textarea::placeholder{color:#9db3a4}
+.fallzy-ai-form button{width:43px;height:43px;flex:0 0 43px;border:0;border-radius:12px;background:#e8c936;color:#102619;display:grid;place-items:center;cursor:pointer}
+.fallzy-ai-form button svg{width:21px;height:21px}.fallzy-ai-form button:disabled{opacity:.5;cursor:wait}
+.fallzy-ai-foot{text-align:center;padding:0 12px 10px;color:#91a99a;font-size:10px}
+@media(max-width:520px){.fallzy-ai-panel{inset:auto 8px calc(8px + env(safe-area-inset-bottom,0px));width:auto;height:min(690px,calc(100dvh - 24px));min-height:0;border-radius:19px}.ai-launch-label{display:none}.ai-launch{width:56px!important;height:56px!important}}
+@media(prefers-reduced-motion:reduce){.fallzy-ai-panel.on{animation:none}}
+</style><style id="fallzy-no-zoom-style">html,body{touch-action:pan-x pan-y}
 /* Fallzy mobile horizontal overflow fix */
 *,*::before,*::after{box-sizing:border-box}
 html,body{width:100%;max-width:100%;overflow-x:hidden;overscroll-behavior-x:none}
@@ -663,6 +699,107 @@ body.menu-open{overflow:hidden}
   ['gesturestart','gesturechange','gestureend'].forEach(function(type){
     document.addEventListener(type,function(event){event.preventDefault();},{passive:false});
   });
+})();
+</script>
+
+<script id="fallzy-scroll-and-ai">
+(function(){
+  // On reload, start at the page top without disabling normal in-page navigation.
+  try {
+    var navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    if (navEntry && navEntry.type === 'reload') {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      var resetScroll = function(){ window.scrollTo(0, 0); };
+      resetScroll();
+      requestAnimationFrame(resetScroll);
+      window.addEventListener('pageshow', function(){ requestAnimationFrame(resetScroll); }, {once:true});
+    }
+  } catch (_) {}
+
+  var toggle = document.getElementById('fallzyAiToggle');
+  var panel = document.getElementById('fallzyAiPanel');
+  var close = document.getElementById('fallzyAiClose');
+  var clear = document.getElementById('fallzyAiClear');
+  var form = document.getElementById('fallzyAiForm');
+  var input = document.getElementById('fallzyAiInput');
+  var send = document.getElementById('fallzyAiSend');
+  var messagesEl = document.getElementById('fallzyAiMessages');
+  if (!toggle || !panel || !form) return;
+
+  var conversation = [];
+  var busy = false;
+  function addMessage(text, who, extra) {
+    var node = document.createElement('div');
+    node.className = 'fallzy-ai-message ' + who + (extra ? ' ' + extra : '');
+    node.textContent = text;
+    messagesEl.appendChild(node);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+    return node;
+  }
+  function welcomeText() {
+    return document.documentElement.lang === 'sw'
+      ? 'Karibu! Mimi ni Fallzy AI. Naweza kukusaidia kuelewa FALLZY Group, biashara zetu, huduma, uongozi, ushirikiano na fursa zilizopo. Ungependa kufahamu nini?'
+      : 'Hello! I’m Fallzy AI, your intelligent assistant. I can help you learn about FALLZY Group, our businesses, services, leadership, partnerships and opportunities. What would you like to know?';
+  }
+  function openPanel() {
+    panel.classList.add('on');
+    panel.setAttribute('aria-hidden', 'false');
+    toggle.setAttribute('aria-expanded', 'true');
+    if (!messagesEl.childElementCount) addMessage(welcomeText(), 'bot');
+    window.setTimeout(function(){ input.focus(); }, 80);
+  }
+  function closePanel() {
+    panel.classList.remove('on');
+    panel.setAttribute('aria-hidden', 'true');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.focus();
+  }
+  toggle.addEventListener('click', function(){ panel.classList.contains('on') ? closePanel() : openPanel(); });
+  close.addEventListener('click', closePanel);
+  clear.addEventListener('click', function(){
+    if (busy) return;
+    conversation = [];
+    messagesEl.replaceChildren();
+    addMessage(welcomeText(), 'bot');
+  });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && panel.classList.contains('on')) closePanel(); });
+  input.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); }
+  });
+  input.addEventListener('input', function(){ input.style.height='auto'; input.style.height=Math.min(input.scrollHeight,100)+'px'; });
+
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
+    var question = input.value.trim();
+    if (!question || busy) return;
+    if (question.length > 1600) { addMessage('Please keep each message under 1,600 characters.', 'bot', 'error'); return; }
+    busy = true; send.disabled = true;
+    addMessage(question, 'user');
+    conversation.push({role:'user', text:question});
+    input.value=''; input.style.height='auto';
+    var typing = addMessage('Fallzy AI is thinking…', 'bot', 'fallzy-ai-typing');
+    try {
+      var response = await fetch('/api/fallzy-ai', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({messages:conversation.slice(-12), language:document.documentElement.lang === 'sw' ? 'sw' : 'en'})
+      });
+      var data = await response.json().catch(function(){ return {}; });
+      typing.remove();
+      if (!response.ok) throw new Error(data.error || 'Fallzy AI is temporarily unavailable. Please try again.');
+      if (!data.reply || typeof data.reply !== 'string') throw new Error('I could not prepare a response. Please try again.');
+      conversation.push({role:'model', text:data.reply});
+      if (conversation.length > 12) conversation = conversation.slice(-12);
+      addMessage(data.reply, 'bot');
+    } catch (err) {
+      typing.remove();
+      addMessage(err && err.message ? err.message : 'Connection problem. Please try again.', 'bot', 'error');
+      conversation.pop();
+    } finally {
+      busy = false; send.disabled = false; input.focus();
+    }
+  });
+  if (typeof translateTree === 'function') translateTree(panel);
 })();
 </script>
 </body>
