@@ -445,7 +445,7 @@ function translateNode(node){
  const source=originalText.get(node),key=source.trim();
  if(!key)return;
  const translated=activeLang==='sw'?(SW[key]||key):key;
- if(translated!==key){const lead=source.match(/^\\s*/)?.[0]||'',tail=source.match(/\\s*$/)?.[0]||'';node.nodeValue=lead+translated+tail}
+ if(translated!==key){const lead=source.match(/^\s*/)?.[0]||'',tail=source.match(/\s*$/)?.[0]||'';node.nodeValue=lead+translated+tail}
  else if(node.nodeValue!==source)node.nodeValue=source;
 }
 function translateTree(rootNode=document.body){
