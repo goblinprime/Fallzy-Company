@@ -634,6 +634,28 @@ body.menu-open{overflow:hidden}
  .investment-cta .btn,.career-apply .btn{width:100%;justify-content:center}
 }
 
+
+/* Mobile finish: full-bleed leadership portraits, visible utility controls and lighter motion */
+#leadership .lg{align-items:stretch}
+#leadership .ld{min-width:0}
+#leadership .ld .pt{display:block;width:100%;margin:0;padding:0;aspect-ratio:4/4.15;overflow:hidden;background:var(--bg2)}
+#leadership .ld .pt img{display:block!important;width:100%!important;max-width:none!important;height:100%!important;object-fit:cover!important;object-position:center 22%!important;margin:0!important;padding:0!important}
+.brand img.logo{clip-path:inset(8px);border:0!important;outline:0!important;box-shadow:none!important}
+@media(max-width:520px){
+  .nav .w{height:64px;min-height:64px;padding-inline:12px;gap:6px}
+  .brand img.logo{max-width:104px;max-height:40px}
+  .links{gap:4px;flex:0 0 auto}
+  .links .ib,#theme,.lang-toggle,#bg{display:grid!important;width:36px;height:36px;min-width:36px;flex:0 0 36px;padding:0!important}
+  .lang-toggle{font-size:11px!important;letter-spacing:0!important}
+  .links .ib .ic{width:19px;height:19px}
+  #leadership .ld .pt{aspect-ratio:4/4.15}
+  .rv{transform:none;transition:opacity .22s ease}
+  .ld,.c,.pc,.biz-card{transition:box-shadow .18s ease,border-color .18s ease}
+}
+@media(prefers-reduced-motion:reduce){
+  .rv,.ld,.c,.pc,.biz-card{transition:none!important;transform:none!important}
+}
+
 </style>
 <script id="fallzy-no-zoom-protection">
 // Fallzy no-zoom protection: prevent Safari/iOS pinch gestures.
