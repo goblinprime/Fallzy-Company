@@ -190,6 +190,23 @@ footer img.logo{height:52px!important;filter:drop-shadow(0 0 1px #ffffff55)}
 @media(max-width:900px){.partner-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.impact-priorities{grid-template-columns:1fr}}
 @media(max-width:600px){.partner-grid{grid-template-columns:1fr}.partner-card{padding:22px}.partner-foot{align-items:flex-start;flex-direction:column;padding:20px}.partner-foot .btn{width:100%;justify-content:center}.impact-priorities{padding:21px;margin-top:30px}.impact-list>div{align-items:flex-start}#leadership .ld .pt{aspect-ratio:4/3.5}}
 
+
+/* Leadership owner portraits: show the complete photo without cutting faces */
+#leadership .ld .pt{
+  aspect-ratio: 4 / 4.8;
+  background: var(--bg2);
+}
+#leadership .ld img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center center;
+  background:var(--bg2);
+}
+@media(max-width:600px){
+  #leadership .ld .pt{aspect-ratio:4 / 4.8}
+}
+
 </style>
 </head>
 <body>
