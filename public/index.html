@@ -2,6 +2,30 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script id="fallzy-early-scroll-fix">
+(function(){
+  var nav;
+  try {
+    nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  } catch (_) {}
+  var isReload = !!(nav && nav.type === 'reload');
+  if (!isReload) return;
+  var forceTop = function(){ window.scrollTo(0, 0); };
+  forceTop();
+  document.addEventListener('DOMContentLoaded', forceTop, {once:true});
+  window.addEventListener('load', function(){
+    forceTop();
+    requestAnimationFrame(function(){ requestAnimationFrame(forceTop); });
+    [80, 250, 600, 1000].forEach(function(ms){ setTimeout(forceTop, ms); });
+  }, {once:true});
+  window.addEventListener('pageshow', function(){
+    forceTop();
+    requestAnimationFrame(forceTop);
+    setTimeout(forceTop, 100);
+  });
+})();
+</script>
 <title>Fallzy Co. Ltd — Building Sustainable Businesses for Africa’s Future</title>
 <meta name="description" content="Fallzy Company Limited is a Tanzanian business group building, operating and investing across energy, construction, logistics and strategic ventures."><meta name="robots" content="index,follow"><meta name="theme-color" content="#062a17"><link rel="canonical" href="https://fallzy.co.tz/"><meta property="og:site_name" content="Fallzy Company Limited"><meta property="og:title" content="Fallzy Co. Ltd — Building Sustainable Businesses for Africa’s Future"><meta property="og:description" content="Building, operating and investing in sustainable businesses across Tanzania and East Africa."><meta property="og:url" content="https://fallzy.co.tz/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Fallzy Company Limited","url":"https://fallzy.co.tz","email":"info@fallzy.co.tz","telephone":"+255688033330","address":{"@type":"PostalAddress","streetAddress":"Mwaya St, Masaki","addressLocality":"Dar es Salaam","addressCountry":"TZ"}}
 </script>
@@ -704,17 +728,7 @@ body.menu-open{overflow:hidden}
 
 <script id="fallzy-scroll-and-ai">
 (function(){
-  // On reload, start at the page top without disabling normal in-page navigation.
-  try {
-    var navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
-    if (navEntry && navEntry.type === 'reload') {
-      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-      var resetScroll = function(){ window.scrollTo(0, 0); };
-      resetScroll();
-      requestAnimationFrame(resetScroll);
-      window.addEventListener('pageshow', function(){ requestAnimationFrame(resetScroll); }, {once:true});
-    }
-  } catch (_) {}
+  // Scroll restoration is handled by the early head script for iOS Safari reliability.
 
   var toggle = document.getElementById('fallzyAiToggle');
   var panel = document.getElementById('fallzyAiPanel');
