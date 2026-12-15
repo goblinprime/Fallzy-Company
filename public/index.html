@@ -191,21 +191,15 @@ footer img.logo{height:52px!important;filter:drop-shadow(0 0 1px #ffffff55)}
 @media(max-width:600px){.partner-grid{grid-template-columns:1fr}.partner-card{padding:22px}.partner-foot{align-items:flex-start;flex-direction:column;padding:20px}.partner-foot .btn{width:100%;justify-content:center}.impact-priorities{padding:21px;margin-top:30px}.impact-list>div{align-items:flex-start}#leadership .ld .pt{aspect-ratio:4/3.5}}
 
 
-/* Leadership owner portraits: show the complete photo without cutting faces */
-#leadership .ld .pt{
-  aspect-ratio: 4 / 4.8;
-  background: var(--bg2);
-}
-#leadership .ld img{
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  object-position:center center;
-  background:var(--bg2);
-}
-@media(max-width:600px){
-  #leadership .ld .pt{aspect-ratio:4 / 4.8}
-}
+/* Leadership portraits fill every card consistently without side gaps */
+#leadership .ld .pt{aspect-ratio:4 / 4.35;position:relative;overflow:hidden;background:var(--bg2)}
+#leadership .ld .pt img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 24%;background:transparent}
+@media(max-width:600px){#leadership .ld .pt{aspect-ratio:4 / 4.35}}
+/* Clean logo edges and keep all utility controls visible on phones */
+.brand img.logo{clip-path:inset(4px);background:transparent!important;border:0!important;box-shadow:none!important}
+#theme{display:grid!important}
+.lang-toggle{min-width:42px;padding:0 8px!important;font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--acc);border:1px solid var(--line)!important}
+@media(max-width:520px){#theme{display:grid!important}.links .ib{width:38px;height:38px;flex-basis:38px}.lang-toggle{min-width:38px;padding:0 5px!important}}
 
 </style>
 </head>
@@ -250,7 +244,8 @@ footer img.logo{height:52px!important;filter:drop-shadow(0 0 1px #ffffff55)}
 <div class="dd l"><button type="button" aria-haspopup="true" aria-expanded="false">Businesses <span aria-hidden="true">▾</span></button><div class="m"><a href="#businesses">Ruya Energies</a><a href="#businesses">Ruya Construction</a><a href="#businesses">Ruya Investment</a></div></div>
 <a class="l" href="#projects">Projects</a><a class="l" href="#partners">Partners</a><a class="l" href="#contact">Contact</a>
 <button class="ib" data-open="search" aria-label="Search site"><svg class="ic"><use href="#srch"/></svg></button>
-<button class="ib" id="theme" aria-label="Toggle dark or light mode"><svg class="ic"><use id="tico" href="#moon"/></svg></button>
+<button class="ib" id="theme" aria-label="Toggle dark or light mode" title="Toggle theme"><svg class="ic"><use id="tico" href="#moon"/></svg></button>
+<button class="ib lang-toggle" id="langToggle" type="button" aria-label="Switch language" title="Switch language">SW</button>
 <button class="ib burger" id="bg" aria-label="Open menu"><svg class="ic"><use href="#menu"/></svg></button>
 </nav></div></header>
 
@@ -375,8 +370,8 @@ const V=[['Integrity','shd'],['Reliability','clk'],['Innovation','bulb'],['Excel
 const T=[['Fuad Abri','Founder & Group CEO','Strategic Vision and Leadership'],['Fesal Abri','COO','Operations and Service Excellence'],['Faiz Abri','CFO','Financial Sustainability and Growth']];
 const P=[{s:'Ruya Construction',t:'Construction',d:'Building &amp; civil works',pct:91,g:'reb'},{s:'Ruya Energies',t:'Fuel Supply &amp; Distribution',d:'Reliable fuel supply for transport and industry.',g:'tk'},{s:'Ruya Energies',t:'CNG Solutions',d:'Cleaner compressed natural gas for fleets and industry.',g:'st'},{s:'Ruya Energies',t:'Energy Infrastructure',d:'Stations, storage and distribution capacity.',g:'fac'},{s:'Ruya Construction',t:'Roads &amp; Drainage',d:'Civil works engineered for durability.',g:'rd'},{s:'Ruya Construction',t:'Commercial &amp; Property Development',d:'Modern commercial builds and property delivery.',g:'prp'},{s:'Ruya Investment',t:'Real Estate',d:'Strategic holdings in growth locations.',g:'br'},{s:'Ruya Investment',t:'Hospitality',d:'Hospitality ventures serving East Africa.',g:'hos'},{s:'Ruya Investment',t:'Growth Ventures',d:'Long-term capital for emerging opportunities.',g:'pl'}];
 // theme
-const root=document.documentElement;let dark=matchMedia('(prefers-color-scheme:dark)').matches;
-function th(){root.dataset.theme=dark?'dark':'light';$('#tico').setAttribute('href',dark?'#sun':'#moon');try{localStorage.setItem('fz-theme',dark?'d':'l')}catch(e){}}
+const root=document.documentElement;let dark=false;
+function th(){root.dataset.theme=dark?'dark':'light';$('#tico').setAttribute('href',dark?'#sun':'#moon');$('#theme').setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');try{localStorage.setItem('fz-theme',dark?'d':'l')}catch(e){}}
 try{const s=localStorage.getItem('fz-theme');if(s)dark=s==='d'}catch(e){}th();$('#theme').onclick=()=>{dark=!dark;th()};
 // drawer
 const dr=$('#drawer'),sc=$('#scrim'),bg=$('#bg');const od=v=>{dr.classList.toggle('on',v);sc.classList.toggle('on',v);bg.setAttribute('aria-expanded',String(v));document.body.classList.toggle('menu-open',v);if(v){const first=dr.querySelector('a');if(first)first.focus()}else bg.focus()};
@@ -425,6 +420,46 @@ $('#nf').onsubmit=e=>{e.preventDefault();const m=$('#ne').value.trim();const a=s
 if(a&&b){$('#nok').innerHTML=`<div class="ok" style="color:#fff">${I('chk')} You’re subscribed. Look out for our next Energy, Infrastructure &amp; Market Insights dispatch.</div>`;e.target.reset()}else $('#nok').innerHTML=''};
 $('#pf').onsubmit=e=>{e.preventDefault();const a=set('pne',$('#pn').value.trim().length<2?'Please enter your name.':''),b=set('pee',em($('#pe').value.trim())?'':'Enter a valid email address.');
 if(a&&b){$('#pok').innerHTML=`<div class="ok">${I('chk')} Request received. The Company Profile will be emailed to you shortly.</div>`;e.target.reset()}else $('#pok').innerHTML=''};
+
+/* English-first bilingual interface. Dynamic text is translated as sections are rendered. */
+const SW={
+"About":"Kuhusu Sisi","Why Us":"Kwa Nini Sisi","Businesses":"Biashara","Projects":"Miradi","Partners":"Washirika","Contact":"Mawasiliano",
+"EXPLORE FALLZY":"GUNDUA FALLZY","About Us":"Kuhusu Sisi","Why Choose Us":"Kwa Nini Utuchague","Our Businesses":"Biashara Zetu","Projects & Capabilities":"Miradi na Uwezo","Leadership":"Uongozi","Partnerships":"Ushirikiano","Investment Opportunities":"Fursa za Uwekezaji","Careers":"Ajira","Contact Us":"Wasiliana Nasi","Download Company Profile":"Pakua Wasifu wa Kampuni",
+"Building Sustainable Businesses for Africa’s Future":"Kujenga Biashara Endelevu kwa Mustakabali wa Afrika","Explore Our Businesses":"Gundua Biashara Zetu","Energy | Construction | Investments.":"Nishati | Ujenzi | Uwekezaji.",
+"Reliable Energy for Industry and Growth":"Nishati ya Kuaminika kwa Viwanda na Ukuaji","Building Infrastructure That Creates Lasting Value":"Kujenga Miundombinu Yenye Thamani ya Kudumu","Moving Business. Connecting Opportunities.":"Kusafirisha Biashara. Kuunganisha Fursa.",
+"Experienced Leadership. Strong Direction.":"Uongozi Imara. Mwelekeo Thabiti.","Strategic Vision and Leadership":"Dira ya Kimkakati na Uongozi","Operations and Service Excellence":"Uendeshaji na Ubora wa Huduma","Financial Sustainability and Growth":"Uendelevu wa Fedha na Ukuaji",
+"Founder & Group CEO":"Mwanzilishi na Mkurugenzi Mkuu wa Kundi","COO":"Mkurugenzi wa Uendeshaji","CFO":"Mkurugenzi wa Fedha",
+"Quick Links":"Viungo vya Haraka","Contact Info":"Mawasiliano","Let’s Work Together":"Tushirikiane","Search":"Tafuta","Search site":"Tafuta kwenye tovuti",
+"Why Choose Us":"Kwa Nini Utuchague","Sustainability":"Uendelevu","Careers":"Ajira","All":"Zote","Explore Business":"Gundua Biashara","Close":"Funga",
+"Integrity":"Uadilifu","Reliability":"Uaminifu","Innovation":"Ubunifu","Excellence":"Ubora","Subscribe":"Jiunge","Send Inquiry":"Tuma Ombi",
+"Ruya Energies":"Ruya Nishati","Ruya Construction":"Ruya Ujenzi","Ruya Investment":"Ruya Uwekezaji","Logistics & Transport":"Usafirishaji na Ugavi",
+"FALLZY COMPANY LIMITED":"FALLZY COMPANY LIMITED","OVERVIEW":"MUHTASARI","WHAT WE DO":"HUDUMA ZETU","OUR COMMITMENT":"AHADI YETU",
+"One vision. A commitment to progress.":"Dira moja. Ahadi ya Maendeleo.","Have a project or partnership in mind?":"Una mradi au ushirikiano unaoufikiria?",
+"Please enter your name.":"Tafadhali weka jina lako.","Enter a valid email address.":"Weka barua pepe sahihi.","No results. Try another term.":"Hakuna matokeo. Jaribu neno jingine."
+};
+let activeLang='en';
+const originalText=new WeakMap();
+function translateNode(node){
+ if(node.nodeType!==Node.TEXT_NODE)return;
+ if(!originalText.has(node))originalText.set(node,node.nodeValue);
+ const source=originalText.get(node),key=source.trim();
+ if(!key)return;
+ const translated=activeLang==='sw'?(SW[key]||key):key;
+ if(translated!==key){const lead=source.match(/^\\s*/)?.[0]||'',tail=source.match(/\\s*$/)?.[0]||'';node.nodeValue=lead+translated+tail}
+ else if(node.nodeValue!==source)node.nodeValue=source;
+}
+function translateTree(rootNode=document.body){
+ const walker=document.createTreeWalker(rootNode,NodeFilter.SHOW_TEXT);
+ let n;while((n=walker.nextNode()))translateNode(n);
+}
+const langButton=$('#langToggle');
+function setLanguage(lang){activeLang=lang;document.documentElement.lang=lang==='sw'?'sw':'en';langButton.textContent=lang==='en'?'SW':'EN';langButton.setAttribute('aria-label',lang==='en'?'Badili kwenda Kiswahili':'Switch to English');translateTree();try{localStorage.setItem('fz-lang',lang)}catch(e){}}
+let savedLang='en';try{savedLang=localStorage.getItem('fz-lang')||'en'}catch(e){}
+langButton.onclick=()=>setLanguage(activeLang==='en'?'sw':'en');
+setLanguage(savedLang==='sw'?'sw':'en');
+const languageObserver=new MutationObserver(records=>records.forEach(record=>{record.addedNodes.forEach(node=>{if(node.nodeType===Node.TEXT_NODE)translateNode(node);else if(node.nodeType===Node.ELEMENT_NODE)translateTree(node)})}));
+languageObserver.observe(document.body,{childList:true,subtree:true});
+
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 </script>
