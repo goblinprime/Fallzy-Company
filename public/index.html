@@ -17,8 +17,7 @@ const bw=$('#bkw');bw.onpointermove=e=>{const r=bw.getBoundingClientRect(),x=(e.
 document.querySelectorAll('.c,.pc,.ld').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));
 document.querySelectorAll('.btn').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.translate=((e.clientX-r.left-r.width/2)*.12)+'px '+((e.clientY-r.top-r.height/2)*.2)+'px'});b.addEventListener('pointerleave',()=>b.style.translate='')});
 const mt=$('.mt');mt.innerHTML+=mt.innerHTML;
-const i2=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');i2.unobserve(x.target);setTimeout(()=>{x.target.classList.remove('rv','in');x.target.style.transitionDelay=''},1200)}}),{threshold:.08});
-document.querySelectorAll('.grid>*,.pg>*,.lg>*,.sus>*,.steps>*,.mv>*').forEach((e,i)=>{e.classList.add('rv');e.style.transitionDelay=(i%4)*90+'ms';i2.observe(e)});
+document.querySelectorAll('.grid>*,.pg>*,.lg>*,.sus>*,.steps>*,.mv>*').forEach((e,i)=>{e.classList.add('rv');e.style.transitionDelay=(i%4)*60+'ms'});
 document.getElementById('msgimg').src=TM.fuad;
 const sp=$('#spb'),up=$('#up');addEventListener('scroll',()=>{const h=document.documentElement;sp.style.width=(scrollY/(h.scrollHeight-innerHeight)*100)+'%';up.classList.toggle('on',scrollY>700)},{passive:true});up.onclick=()=>scrollTo({top:0,behavior:'smooth'});['gesturestart','gesturechange','gestureend'].forEach(g=>document.addEventListener(g,e=>e.preventDefault()));addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
 const nl=[...document.querySelectorAll('.links>a.l')],so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)nl.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});['about','why','projects','contact'].forEach(i=>so.observe($('#'+i)));
@@ -192,14 +191,14 @@ footer img.logo{height:52px!important;filter:drop-shadow(0 0 1px #ffffff55)}
 
 
 /* Leadership portraits fill every card consistently without side gaps */
-#leadership .ld .pt{aspect-ratio:4 / 4.35;position:relative;overflow:hidden;background:var(--bg2)}
-#leadership .ld .pt img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 24%;background:transparent}
-@media(max-width:600px){#leadership .ld .pt{aspect-ratio:4 / 4.35}}
+#leadership .ld .pt{display:block;position:relative;width:100%;aspect-ratio:4 / 4.1;overflow:hidden;background:var(--bg2)}
+#leadership .ld .pt img{position:absolute;inset:0;display:block;width:100%!important;height:100%!important;max-width:none;object-fit:cover;object-position:center 24%;background:transparent}
+@media(max-width:600px){#leadership .ld .pt{aspect-ratio:4 / 4.05}}
 /* Clean logo edges and keep all utility controls visible on phones */
-.brand img.logo{clip-path:inset(4px);background:transparent!important;border:0!important;box-shadow:none!important}
+.brand img.logo{clip-path:inset(7% 7% 7% 7%);background:transparent!important;border:0!important;box-shadow:none!important}
 #theme{display:grid!important}
 .lang-toggle{min-width:42px;padding:0 8px!important;font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--acc);border:1px solid var(--line)!important}
-@media(max-width:520px){#theme{display:grid!important}.links .ib{width:38px;height:38px;flex-basis:38px}.lang-toggle{min-width:38px;padding:0 5px!important}}
+@media(max-width:520px){#theme{display:grid!important}.links .ib{width:34px;height:34px;flex-basis:34px}.lang-toggle{display:grid!important;min-width:34px;width:34px;height:34px;padding:0 3px!important;font-size:11px}.brand img.logo{max-width:102px;max-height:40px}.links{gap:4px}}
 
 </style>
 </head>
@@ -615,7 +614,7 @@ body.menu-open{overflow:hidden}
   .brand img.logo{max-width:116px;max-height:42px}
   .links{gap:6px}
   .links .ib{width:38px;height:38px;flex-basis:38px}
-  #theme{display:none}
+  #theme{display:grid!important}
   .drawer{width:min(90vw,360px)}
 }
 @media(max-width:360px){
