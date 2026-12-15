@@ -97,15 +97,17 @@ module.exports = async function handler(req, res) {
     "Verified public company knowledge:\n" + FALLZY_KNOWLEDGE
   ].join("\n\n");
 
-  const model = /^[a-zA-Z0-9._-]{3,80}$/.test(process.env.GEMINI_MODEL || "")
-    ? process.env.GEMINI_MODEL
-    : "gemini-2.5-flash";
-  const url = "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent?key=" + encodeURIComponent(apiKey);
+  // gemini-2.5-flash was retired on 2026-12-01; use the current Flash-Lite model.
+  const configuredModel = (process.env.GEMINI_MODEL || "").trim();
+  const model = /^[a-zA-Z0-9._-]{3,80}$/.test(configuredModel)
+    ? configuredModel
+    : "gemini-3.5-flash-lite";
+  const url = "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent";
 
   try {
     const upstream = await fetch(url, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
       signal: AbortSignal.timeout(25000),
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: systemInstruction }] },
@@ -115,8 +117,27 @@ module.exports = async function handler(req, res) {
     });
     const data = await upstream.json().catch(() => ({}));
     if (!upstream.ok) {
-      const status = upstream.status === 429 ? 503 : 502;
-      return send(res, status, { error: upstream.status === 429 ? "Fallzy AI is busy right now. Please try again shortly." : "Fallzy AI could not reach its knowledge service. Please try again." });
+      // Log provider diagnostics in Vercel Function Logs without logging the API key or request headers.
+      const providerMessage = data && data.error && typeof data.error.message === "string"
+        ? data.error.message.slice(0, 500)
+        : "No provider error details returned.";
+      console.error("[FALLZY_AI] Gemini request failed", {
+        httpStatus: upstream.status,
+        providerCode: data && data.error && data.error.code,
+        providerStatus: data && data.error && data.error.status,
+        model,
+        message: providerMessage
+      });
+      let message = "Fallzy AI could not complete the request. Please try again.";
+      if (upstream.status === 400) message = "The AI request was rejected. Please try again with a shorter question.";
+      else if (upstream.status === 401 || upstream.status === 403) message = "Gemini rejected the API key or its permissions. Check that GEMINI_API_KEY is valid and the Generative Language API is enabled.";
+      else if (upstream.status === 404) message = "The configured Gemini model is unavailable. Set GEMINI_MODEL to gemini-3.5-flash-lite in Vercel and redeploy.";
+      else if (upstream.status === 429) message = "Gemini quota or rate limit reached. Check your Google AI Studio usage and try again later.";
+      else if (upstream.status >= 500) message = "Google Gemini is temporarily unavailable. Please try again shortly.";
+      return send(res, upstream.status === 429 ? 503 : 502, {
+        error: message,
+        diagnostic: { providerStatus: upstream.status, model }
+      });
     }
     const reply = data && data.candidates && data.candidates[0] && data.candidates[0].content &&
       Array.isArray(data.candidates[0].content.parts)
