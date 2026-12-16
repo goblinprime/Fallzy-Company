@@ -561,7 +561,8 @@ function translateAttributes(node){
   let saved=originalAttributes.get(node);if(!saved){saved={};originalAttributes.set(node,saved)}
   if(!(attr in saved))saved[attr]=node.getAttribute(attr);
   const source=saved[attr],key=source.trim();
-  node.setAttribute(attr,activeLang==='sw'?(SW[key]||key):source);
+  const translated=activeLang==='sw'?(SW[key]||key):source;
+  if(node.getAttribute(attr)!==translated)node.setAttribute(attr,translated);
  });
 }
 function translateTree(rootNode=document.body){
